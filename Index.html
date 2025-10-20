@@ -1,0 +1,346 @@
+<!doctype html>
+<!--
+  Diwali Wishes - Single-file static website
+  How to use:
+   1) Save this file as `index.html` in the root of your GitHub repo.
+   2) Add your photos/videos in an `assets/` folder (example: assets/photo1.jpg, assets/video1.mp4).
+   3) Push the repo to GitHub and connect the repo to Vercel (Vercel auto-deploys static sites). No build step required.
+
+  Quick edits you may want:
+   - Change the text in <header> and the main greeting.
+   - Replace placeholder images/videos under the .gallery and .videos sections.
+   - Edit the theme colors in the CSS :root variables.
+
+  Credits: Pure HTML/CSS/JS, no external libs required. Works on Vercel static hosting.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Diwali — For My Love</title>
+  <meta name="description" content="A special Diwali wishes page made with love." />
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --accent:#ffd166; /* diya yellow */
+      --accent-2:#ff6b6b; /* warm pink */
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --maxw:1100px;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient( circle at 10% 10%, rgba(255,209,102,0.06), transparent 10% ),
+                  linear-gradient(180deg, #071023 0%, var(--bg) 100%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      padding:28px 36px;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+    .diya{
+      width:80px;height:80px;flex:0 0 80px;display:grid;place-items:center;
+    }
+    .title{
+      font-size:20px;font-weight:700;line-height:1.05;
+    }
+    .subtitle{color:var(--muted);font-size:13px;margin-top:6px}
+
+    main{padding:28px 36px;display:grid;grid-template-columns:1fr 380px;gap:28px}
+
+    /* left column */
+    .card{background:var(--card);padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.02)}
+    .greeting h1{margin:0;font-size:34px}
+    .greeting p{color:var(--muted);margin-top:12px;font-size:15px}
+
+    .actions{display:flex;gap:12px;margin-top:18px}
+    .btn{
+      padding:10px 14px;border-radius:12px;font-weight:600;border:0;cursor:pointer;backdrop-filter:blur(4px);
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#08101a}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent)}
+
+    .note{margin-top:14px;color:var(--muted);font-size:13px}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* videos */
+    .videos{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+    video{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:#000}
+
+    /* right column */
+    .side{display:flex;flex-direction:column;gap:14px}
+    .card.small{padding:16px}
+    .countdown{font-size:22px;font-weight:700}
+    .message-box{height:160px;resize:none;width:100%;padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02);color:inherit}
+
+    footer{padding:18px 36px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+
+    /* small screens */
+    @media (max-width:900px){
+      main{grid-template-columns:1fr;}
+      .gallery img{height:96px}
+    }
+
+    /* pretty sparkles / fireworks */
+    .firework{position:absolute;inset:0;pointer-events:none}
+    .spark{position:absolute;border-radius:50%;opacity:0.9;mix-blend-mode:screen}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="site">
+    <header>
+      <div class="diya" aria-hidden>
+        <!-- Simple animated diya SVG -->
+        <svg viewBox="0 0 64 64" width="64" height="64">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="30%">
+              <stop offset="0%" stop-color="#fff6d6" stop-opacity="1"/>
+              <stop offset="60%" stop-color="#ffd166" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0.8"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="32" cy="46" rx="20" ry="8" fill="#ffefcc" opacity="0.07"/>
+          <path d="M16 40c6-6 26-6 32 0l-4 6H20z" fill="#f59e0b"/>
+          <path d="M32 18c3 6 0 8 0 12s-4-2-4-6 1-6 4-6z" fill="url(#g)">
+            <animate attributeName="opacity" values="0.85;1;0.85" dur="1.6s" repeatCount="indefinite"/>
+          </path>
+        </svg>
+      </div>
+      <div>
+        <div class="title">Happy Diwali — <span style="color:var(--accent)">For You</span></div>
+        <div class="subtitle">A small website made with ❤ to celebrate together</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <button class="btn btn-ghost" id="toggleTheme">Toggle Theme</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="card greeting">
+          <h1>My dearest — Happy Diwali ✨</h1>
+          <p>May this Diwali bring lights into your life, lots of laughter, and moments we'll remember forever. I made this page for you — add your photos, videos, and sweet messages below.</p>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="playMusic">Play Diwali Song</button>
+            <button class="btn btn-ghost" id="downloadCard">Download Greeting</button>
+          </div>
+
+          <div class="note">Tip: Replace the placeholder images in the gallery with your photos inside <code>assets/</code> folder. Add mp4/webm files to the videos section.</div>
+
+          <div class="gallery" id="gallery">
+            <!-- Replace these with your images: assets/photo1.jpg etc. -->
+            <img src="assets/photo1.jpg" alt="photo 1" onerror="this.style.opacity=0.06">
+            <img src="assets/photo2.jpg" alt="photo 2" onerror="this.style.opacity=0.06">
+            <img src="assets/photo3.jpg" alt="photo 3" onerror="this.style.opacity=0.06">
+            <img src="assets/photo4.jpg" alt="photo 4" onerror="this.style.opacity=0.06">
+            <img src="assets/photo5.jpg" alt="photo 5" onerror="this.style.opacity=0.06">
+            <img src="assets/photo6.jpg" alt="photo 6" onerror="this.style.opacity=0.06">
+          </div>
+
+          <div class="videos">
+            <!-- Replace with your videos (mp4/webm) in assets/ folder -->
+            <video controls src="assets/video1.mp4">Your browser does not support video.</video>
+            <video controls src="assets/video2.mp4">Your browser does not support video.</video>
+          </div>
+        </div>
+
+        <div class="card small" style="margin-top:16px">
+          <strong>Send a note</strong>
+          <textarea id="message" class="message-box" placeholder="Write a sweet Diwali message...">Wishing you love, light and laughter.</textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+            <button class="btn btn-primary" id="saveMsg">Save Message</button>
+            <button class="btn btn-ghost" id="mailMsg">Mail It</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="card small">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="color:var(--muted);font-size:13px">Diwali countdown</div>
+              <div class="countdown" id="countdown">-- days</div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);text-align:right">Made with ❤️</div>
+          </div>
+        </div>
+
+        <div class="card small">
+          <strong>How to add photos/videos</strong>
+          <ol style="color:var(--muted);font-size:13px;margin:8px 0 0 18px;padding:0">
+            <li>Put files into an <code>assets/</code> folder in your repo.</li>
+            <li>Update the <code>&lt;img&gt;</code> or <code>&lt;video&gt;</code> src paths in this file.</li>
+            <li>Commit & push to GitHub — Vercel will deploy automatically.</li>
+          </ol>
+        </div>
+
+        <div class="card small">
+          <strong>Share</strong>
+          <p style="color:var(--muted);font-size:13px;margin:8px 0">Once deployed, share the Vercel URL with your girlfriend. You can also use the Download Greeting button to save a screenshot.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Made with love</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <small style="color:var(--muted)">Tip: Replace <code>assets/photo*.jpg</code> and <code>assets/video*.mp4</code> with your files</small>
+      </div>
+    </footer>
+
+    <!-- decorative fireworks layer -->
+    <div class="firework" id="fireworkLayer" aria-hidden></div>
+
+    <audio id="bgMusic" loop src="assets/diwali-music.mp3"></audio>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Countdown to next Diwali (example: set a date) - replace with the exact date if you want
+    // Default: next year's Nov 1 as placeholder
+    (function(){
+      const countdownEl = document.getElementById('countdown');
+      // If you know the exact Diwali date for the year, replace below.
+      const target = new Date(new Date().getFullYear(), 10, 1); // Nov 1 this year (0-indexed month)
+      function update(){
+        const now = new Date();
+        if(now > target){ target.setFullYear(now.getFullYear()+1); }
+        const diff = target - now;
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hrs = Math.floor((diff/(1000*60*60))%24);
+        const mins = Math.floor((diff/(1000*60))%60);
+        countdownEl.textContent = days + 'd ' + hrs + 'h ' + mins + 'm';
+      }
+      update(); setInterval(update, 60_000);
+    })();
+
+    // Theme toggle (light/dark) - simple invert
+    const toggle = document.getElementById('toggleTheme');
+    toggle.addEventListener('click', ()=>{
+      const root = document.documentElement;
+      if(root.style.getPropertyValue('--bg') === '#0f1724'){
+        root.style.setProperty('--bg','#fff8f2'); root.style.setProperty('--card','#fff'); root.style.setProperty('--muted','#6b7280'); root.style.setProperty('--accent','#ffcd4b'); document.body.style.color='#0b1220';
+      } else {
+        root.style.setProperty('--bg','#0f1724'); root.style.setProperty('--card','#0b1220'); root.style.setProperty('--muted','#94a3b8'); root.style.setProperty('--accent','#ffd166'); document.body.style.color='#e6eef8';
+      }
+    });
+
+    // Play background music
+    const music = document.getElementById('bgMusic');
+    document.getElementById('playMusic').addEventListener('click', ()=>{
+      // if you uploaded assets/diwali-music.mp3 it will play
+      if(music.paused){ music.play().catch(()=>alert('Autoplay blocked. Tap Play on the page or allow audio.')); document.getElementById('playMusic').textContent='Pause Music'; }
+      else { music.pause(); document.getElementById('playMusic').textContent='Play Diwali Song'; }
+    });
+
+    // Save message to localStorage
+    document.getElementById('saveMsg').addEventListener('click', ()=>{
+      const txt = document.getElementById('message').value;
+      localStorage.setItem('diwaliMessage', txt);
+      alert('Message saved locally.');
+    });
+    // Mail message via mailto
+    document.getElementById('mailMsg').addEventListener('click', ()=>{
+      const subject = encodeURIComponent('Diwali Wishes for You');
+      const body = encodeURIComponent(document.getElementById('message').value + '\n\n— With love');
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    });
+
+    // Download a greeting screenshot (simple) - uses HTMLCanvas and draws header/greeting only
+    document.getElementById('downloadCard').addEventListener('click', async ()=>{
+      try{
+        const wrap = document.querySelector('.greeting');
+        const rect = wrap.getBoundingClientRect();
+        // Use html2canvas-like approach is not included — we will create a basic image with text
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.min(rect.width, 1200);
+        canvas.height = Math.min(rect.height, 800);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#08101a'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = '#ffd166'; ctx.font = '32px sans-serif'; ctx.fillText('Happy Diwali', 24, 60);
+        ctx.fillStyle = '#e6eef8'; ctx.font = '18px sans-serif';
+        const msg = document.querySelector('.greeting p').innerText;
+        wrapText(ctx, msg, 24, 100, canvas.width-48, 22);
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a'); a.href=url; a.download='diwali-greeting.png'; a.click();
+      }catch(e){ alert('Download failed: '+e.message) }
+
+      function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+        const words = text.split(' ');
+        let line = '';
+        for(let n=0;n<words.length;n++){
+          const testLine = line + words[n] + ' ';
+          const metrics = ctx.measureText(testLine);
+          if(metrics.width > maxWidth && n>0){ ctx.fillText(line, x, y); line = words[n] + ' '; y += lineHeight; }
+          else { line = testLine; }
+        }
+        ctx.fillText(line, x, y);
+      }
+    });
+
+    // Decorative fireworks (random spark elements)
+    (function(){
+      const layer = document.getElementById('fireworkLayer');
+      function emit(){
+        const count = 18;
+        for(let i=0;i<count;i++){
+          const s = document.createElement('div');
+          s.className='spark';
+          const size = Math.random()*8+4;
+          s.style.width = size+'px'; s.style.height=size+'px';
+          s.style.left = (Math.random()*100)+'%'; s.style.top = (Math.random()*60)+'%';
+          s.style.background = `radial-gradient(circle at 30% 20%, #fff, ${Math.random()>0.5? 'var(--accent)': 'var(--accent-2)'} )`;
+          s.style.opacity = 0;
+          layer.appendChild(s);
+          const dur = 1200 + Math.random()*1000;
+          s.animate([
+            { transform: 'translateY(0) scale(0.6)', opacity:0 },
+            { transform: `translateY(-${80+Math.random()*120}px) scale(1)`, opacity:1 },
+            { transform: `translateY(-${180+Math.random()*260}px) scale(0.2)`, opacity:0 }
+          ], { duration: dur, easing:'cubic-bezier(.2,.8,.2,1)' });
+          setTimeout(()=> s.remove(), dur+50);
+        }
+      }
+      setInterval(emit, 2200);
+    })();
+
+    // Load saved message
+    (function(){
+      const saved = localStorage.getItem('diwaliMessage');
+      if(saved) document.getElementById('message').value = saved;
+    })();
+  </script>
+</body>
+</html>
